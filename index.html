@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anime Quiz Online</title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="app">
+<header><div class="brand"><span class="mark">Q</span><div><b>ANIME QUIZ</b><small>MULTIPLAYER ONLINE</small></div></div><span id="connection" class="pill">Desconectado</span></header>
+<section id="login" class="panel auth"><p class="eyebrow">BEM-VINDO AO JOGO</p><h1>Entre na arena.</h1><p class="muted">Faça login para criar uma sala ou jogar com seus amigos.</p>
+<form id="loginForm"><label>Usuário<input id="username" value="Jose" autocomplete="username" required></label><label>Senha<input id="password" type="password" value="Jose1234" autocomplete="current-password" required></label><button class="primary">Entrar</button></form><p class="hint">Conta de demonstração: Jose / Jose1234</p><p id="loginError" class="error"></p></section>
+<section id="lobby" class="hidden">
+<div class="welcome"><div><p class="eyebrow">CENTRAL DE PARTIDAS</p><h1>Olá, <span id="who"></span>.</h1><p class="muted">Escolha um universo e desafie seus amigos.</p></div><button id="logout" class="ghost">Sair</button></div>
+<div class="grid">
+<article class="panel"><h2>Criar sala</h2><label>Nome da sala<input id="roomName" maxlength="32" placeholder="Ex.: Noite dos animes"></label><label>Quiz<select id="theme"><option value="naruto">Naruto</option><option value="onepiece">One Piece</option></select></label><label>Dificuldade<select id="difficulty"><option>Todos</option><option>Fácil</option><option>Médio</option><option>Difícil</option><option>Apenas fãs</option></select></label><button id="create" class="primary">Criar sala</button></article>
+<article class="panel"><h2>Entrar em uma sala</h2><label>Código de convite<input id="joinCode" maxlength="6" placeholder="ABC123"></label><button id="join" class="secondary">Entrar com código</button><div class="or">OU</div><button id="random" class="ghost full">Encontrar sala aleatória</button></article>
+</div>
+<div class="stats"><div class="panel"><b id="narutoCount">104</b><span>Perguntas Naruto</span></div><div class="panel"><b id="onepieceCount">104</b><span>Perguntas One Piece</span></div></div>
+</section>
+<section id="room" class="hidden">
+<div class="roomtop"><div><p class="eyebrow">SALA DE JOGO</p><h1 id="roomTitle">Sala</h1><p class="muted">Código: <b id="roomCode"></b></p></div><button id="leave" class="ghost">Sair da sala</button></div>
+<div class="grid"><article class="panel"><h2>Jogadores <span id="playerCount" class="tag">0/8</span></h2><div id="players"></div><button id="start" class="primary">Iniciar partida</button><p class="hint">Compartilhe o código com seus amigos. Até 8 jogadores.</p></article>
+<article class="panel"><h2>Convide seus amigos</h2><p class="muted">Envie o código da sala para quem quiser jogar.</p><div class="invite"><strong id="inviteCode"></strong><button id="copy" class="secondary">Copiar código</button></div><p class="hint">O jogo usa conexão em tempo real com o servidor.</p></article></div>
+</section>
+<section id="game" class="hidden">
+<div class="gamebar"><span id="gameTheme" class="tag"></span><span id="progress">Pergunta 1/10</span><span id="timer" class="timer">20</span></div>
+<div class="panel question"><p class="eyebrow" id="level">FÁCIL</p><h1 id="questionText">Pergunta...</h1><div id="answers" class="answers"></div><p id="feedback" class="feedback"></p></div>
+<div class="panel scoreboard"><h2>Placar</h2><div id="scoreboard"></div></div>
+</section>
+<section id="finished" class="hidden panel"><p class="eyebrow">FIM DE JOGO</p><h1>Partida encerrada!</h1><div id="ranking"></div><button id="backLobby" class="primary">Voltar ao início</button></section>
+<button id="vipButton" class="vip hidden" title="Acesso administrativo">VIP</button>
+<aside id="vipPanel" class="vip-panel hidden"><div class="vip-head"><b>PAINEL VIP · ADMIN</b><button id="closeVip" class="ghost">×</button></div><p class="hint">Visível somente para a conta autenticada como administradora.</p><div id="vipContent">Aguardando pergunta...</div><div class="vip-actions"><button id="reveal" class="secondary">Ver resposta</button><button id="next" class="primary">Avançar pergunta</button></div></aside>
+<div id="toast" class="toast"></div>
+</main><script src="/socket.io/socket.io.js"></script><script src="/app.js"></script></body></html>
